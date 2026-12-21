@@ -32,7 +32,7 @@
     .match-score { font-size: 64px; color: #2467d8; }
     .match-item, .evidence-record, .skill-gap-record { border-radius: 18px; padding: 22px 26px; }
     button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline-color: #2467d8; }
-    @media (max-width:700px) { .app-shell { padding-bottom: 96px; } .main-content { padding: 14px 14px 55px; } .sidebar { bottom: 12px; width: calc(100% - 20px); padding: 7px 6px; border-radius: 20px; } .nav-list { gap: 2px; overflow-x: auto; scrollbar-width: none; } .nav-list::-webkit-scrollbar { display: none; } .nav-item { min-width: 76px; flex: 0 0 76px; padding: 8px 3px; font-size: 9px; } .nav-icon { width: 22px; height: 22px; font-size: 15px; } }
+    @media (max-width:700px) { .app-shell { padding-bottom: 136px; } .main-content { padding: 14px 14px 55px; } .sidebar { bottom: 12px; width: calc(100% - 20px); padding: 7px 6px; border-radius: 20px; display: block; } .sidebar .nav-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; overflow: visible; padding-right: 0; } .sidebar-bottom { display: none; } .nav-item { min-width: 0; width: 100%; height: 46px; flex: initial; gap: 2px; padding: 1px 2px; font-size: 10px; line-height: 1.05; } .nav-item.active { transform: none; } .nav-icon { width: 18px; height: 18px; font-size: 13px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 
     /* Premium visual layer: presentation only; existing IDs, hooks, and behavior remain unchanged. */
@@ -133,9 +133,9 @@
         <button class="nav-item" data-view="analysis"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 4a8 8 0 1 0 8 8"/><path d="M12 4v8h8"/><path d="M12 8.5a3.5 3.5 0 0 1 3.5 3.5"/></svg></span>Match analysis</button>
         <button class="nav-item" data-view="evidence"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.8 19.5 8v8L12 20.2 4.5 16V8z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>Evidence</button>
         <button class="nav-item" data-view="gaps"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m12 4 8 15H4z"/><path d="M12 9v5M12 17.2v.1"/></svg></span>Skill gaps</button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9.7 4.7 10.4 3h3.2l.7 1.7 1.5.9 1.8-.3 1.6 2.8-1.1 1.4v1.8l1.1 1.4-1.6 2.8-1.8-.3-1.5.9-.7 1.7h-3.2l-.7-1.7-1.5-.9-1.8.3-1.6-2.8 1.1-1.4V9.5L4.8 8.1l1.6-2.8 1.8.3z"/><circle cx="12" cy="11.3" r="2.5"/></svg></span>Settings & privacy</button>
       </nav>
       <div class="sidebar-bottom">
-        <button class="nav-item" data-view="settings"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9.7 4.7 10.4 3h3.2l.7 1.7 1.5.9 1.8-.3 1.6 2.8-1.1 1.4v1.8l1.1 1.4-1.6 2.8-1.8-.3-1.5.9-.7 1.7h-3.2l-.7-1.7-1.5-.9-1.8.3-1.6-2.8 1.1-1.4V9.5L4.8 8.1l1.6-2.8 1.8.3z"/><circle cx="12" cy="11.3" r="2.5"/></svg></span>Settings & privacy</button>
         <div class="privacy-mini"><span class="status-dot"></span><div><strong>Local workspace</strong><small>Your data stays in this browser</small></div></div>
       </div>
     </aside>
