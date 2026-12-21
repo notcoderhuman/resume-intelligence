@@ -14,10 +14,10 @@
     .sidebar { position: fixed; z-index: 30; left: 50%; bottom: 22px; width: min(calc(100% - 32px), 820px); height: auto; min-height: 70px; transform: translateX(-50%); display: flex; align-items: center; padding: 8px 10px; background: rgba(255,255,255,.34); color: var(--ink); border: 1px solid rgba(255,255,255,.78); border-radius: 24px; box-shadow: 0 18px 48px rgba(32,63,95,.2), inset 0 1px rgba(255,255,255,.72), inset 0 -1px rgba(104,139,174,.12); backdrop-filter: blur(30px) saturate(170%); -webkit-backdrop-filter: blur(30px) saturate(170%); }
     .brand, .workspace-label, .privacy-mini { display: none; }
     .nav-list { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 5px; }
-    .nav-item { position: relative; min-width: 68px; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 9px 5px; border: 0; border-radius: 17px; color: #687a8e; background: transparent; text-align: center; font-size: 10px; font-weight: 650; transition: background 220ms ease, color 220ms ease, transform 220ms ease, box-shadow 220ms ease; }
+    .nav-item { position: relative; min-width: 68px; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 9px 5px; border: 0; border-radius: 17px; color: #405871; background: transparent; text-align: center; font-size: 10px; font-weight: 650; transition: background 220ms ease, color 220ms ease, transform 220ms ease, box-shadow 220ms ease; }
     .nav-item:hover { color: #24486f; background: rgba(232,240,249,.42); transform: translateY(-2px); }
     .nav-item:active { transform: translateY(0) scale(.97); }
-    .nav-item.active { color: #f8fbff; background: linear-gradient(145deg, rgba(72,139,207,.56), rgba(29,91,157,.42)); border: 1px solid rgba(224,243,255,.52); box-shadow: 0 10px 24px rgba(37,99,235,.2), inset 0 1px rgba(255,255,255,.58), inset 0 -1px rgba(18,64,113,.18); backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%); transform: translateY(-5px); }
+    .nav-item.active { color: #142f4d; background: linear-gradient(145deg, rgba(72,139,207,.56), rgba(29,91,157,.42)); border: 1px solid rgba(224,243,255,.52); box-shadow: 0 10px 24px rgba(37,99,235,.2), inset 0 1px rgba(255,255,255,.58), inset 0 -1px rgba(18,64,113,.18); backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%); transform: translateY(-5px); }
     .nav-icon { width: 24px; height: 24px; display: grid; place-items: center; color: inherit; font-size: 16px; line-height: 1; }
     .main-content { width: min(1320px,100%); margin: 0 auto; padding: 16px 34px 72px 30px; }
     .topbar { height: 64px; background: rgba(255,255,255,.34); border-bottom-color: rgba(255,255,255,.72); backdrop-filter: blur(20px) saturate(145%); -webkit-backdrop-filter: blur(20px) saturate(145%); }
@@ -32,7 +32,7 @@
     .match-score { font-size: 64px; color: #2467d8; }
     .match-item, .evidence-record, .skill-gap-record { border-radius: 18px; padding: 22px 26px; }
     button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline-color: #2467d8; }
-    @media (max-width:700px) { .app-shell { padding-bottom: 96px; } .main-content { padding: 14px 14px 55px; } .sidebar { bottom: 12px; width: calc(100% - 20px); padding: 7px 6px; border-radius: 20px; } .nav-list { gap: 2px; overflow-x: auto; scrollbar-width: none; } .nav-list::-webkit-scrollbar { display: none; } .nav-item { min-width: 76px; flex: 0 0 76px; padding: 8px 3px; font-size: 9px; } .nav-icon { width: 22px; height: 22px; font-size: 15px; } }
+    @media (max-width:700px) { .app-shell { padding-bottom: 136px; } .main-content { padding: 14px 14px 55px; } .sidebar { bottom: 12px; width: calc(100% - 20px); padding: 7px 6px; border-radius: 20px; display: block; } .sidebar .nav-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; overflow: visible; padding-right: 0; } .sidebar-bottom { display: none; } .nav-item { min-width: 0; width: 100%; height: 46px; flex: initial; gap: 2px; padding: 1px 2px; font-size: 10px; line-height: 1.05; } .nav-item.active { transform: none; } .nav-icon { width: 18px; height: 18px; font-size: 13px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 
     /* Premium visual layer: presentation only; existing IDs, hooks, and behavior remain unchanged. */
@@ -133,9 +133,9 @@
         <button class="nav-item" data-view="analysis"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 4a8 8 0 1 0 8 8"/><path d="M12 4v8h8"/><path d="M12 8.5a3.5 3.5 0 0 1 3.5 3.5"/></svg></span>Match analysis</button>
         <button class="nav-item" data-view="evidence"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.8 19.5 8v8L12 20.2 4.5 16V8z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>Evidence</button>
         <button class="nav-item" data-view="gaps"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m12 4 8 15H4z"/><path d="M12 9v5M12 17.2v.1"/></svg></span>Skill gaps</button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9.7 4.7 10.4 3h3.2l.7 1.7 1.5.9 1.8-.3 1.6 2.8-1.1 1.4v1.8l1.1 1.4-1.6 2.8-1.8-.3-1.5.9-.7 1.7h-3.2l-.7-1.7-1.5-.9-1.8.3-1.6-2.8 1.1-1.4V9.5L4.8 8.1l1.6-2.8 1.8.3z"/><circle cx="12" cy="11.3" r="2.5"/></svg></span>Settings & privacy</button>
       </nav>
       <div class="sidebar-bottom">
-        <button class="nav-item" data-view="settings"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9.7 4.7 10.4 3h3.2l.7 1.7 1.5.9 1.8-.3 1.6 2.8-1.1 1.4v1.8l1.1 1.4-1.6 2.8-1.8-.3-1.5.9-.7 1.7h-3.2l-.7-1.7-1.5-.9-1.8.3-1.6-2.8 1.1-1.4V9.5L4.8 8.1l1.6-2.8 1.8.3z"/><circle cx="12" cy="11.3" r="2.5"/></svg></span>Settings & privacy</button>
         <div class="privacy-mini"><span class="status-dot"></span><div><strong>Local workspace</strong><small>Your data stays in this browser</small></div></div>
       </div>
     </aside>
