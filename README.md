@@ -166,7 +166,7 @@ Repository: <https://github.com/notcoderhuman/resume-intelligence>
 
 ```bash
 git clone https://github.com/notcoderhuman/resume-intelligence.git
-cd my-resume-builder
+cd resume-intelligence
 npm install
 npm start
 ```
@@ -185,7 +185,7 @@ Open PowerShell, Terminal, or a similar shell:
 
 ```bash
 git clone https://github.com/notcoderhuman/resume-intelligence.git
-cd my-resume-builder
+cd resume-intelligence
 npm install
 npm start
 ```
