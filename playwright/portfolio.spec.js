@@ -32,6 +32,35 @@ test.describe('Resume Intelligence critical workflow', () => {
     await expect(page.locator('.analysis-stale p')).toContainText('Resume changed');
   });
 
+  test('keeps Overview and Resume navigation reachable on a phone viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+
+    const navigation = page.locator('.nav-list');
+    const overview = navigation.getByRole('button', { name: 'Overview', exact: true });
+    const resume = navigation.getByRole('button', { name: 'Resume', exact: true });
+    const dashboardView = page.locator('#view-dashboard');
+    const resumeView = page.locator('#view-resume');
+
+    await expect(dashboardView).toBeVisible();
+    await expect(resumeView).toBeHidden();
+    await expect(overview).toHaveClass(/active/);
+    await expect(overview).toBeInViewport({ ratio: 1 });
+    await expect(resume).toBeInViewport({ ratio: 1 });
+
+    await resume.click();
+    await expect(resumeView).toBeVisible();
+    await expect(dashboardView).toBeHidden();
+    await expect(resume).toHaveClass(/active/);
+    await expect(overview).toBeInViewport({ ratio: 1 });
+
+    await overview.click();
+    await expect(dashboardView).toBeVisible();
+    await expect(resumeView).toBeHidden();
+    await expect(overview).toHaveClass(/active/);
+    await expect(resume).toBeInViewport({ ratio: 1 });
+  });
+
   test('valid structured links render as anchors and unsafe URLs do not', async ({ page }) => {
     await page.goto('/');
     await page.locator('.nav-item[data-view="resume"]').click();
